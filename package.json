@@ -1,0 +1,46 @@
+{
+	"name": "dsh-tether-relay",
+	"version": "0.1.0",
+	"description": "把电脑上的 DSH 会话接到手机：手机直连电脑读取真实会话，不做本地镜像。公网只传文本。双端同一个包：电脑端是被控端，手机端是主控端。",
+	"type": "module",
+	"main": "lib/index.js",
+	"exports": {
+		".": "./lib/index.js",
+		"./client": "./lib/client-ui.js"
+	},
+	"files": [
+		"lib",
+		"server",
+		"tests",
+		"cordis.patch.yml",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"test": "node tests/run.mjs",
+		"pack:tarball": "node pack.mjs",
+		"verify": "node verify-pack.mjs dist/dsh-tether-relay-0.1.0.tar.gz"
+	},
+	"keywords": [
+		"dsh",
+		"dsh-plugin",
+		"remote",
+		"tunnel",
+		"mobile"
+	],
+	"license": "MIT",
+	"dsh": {
+		"plugin": true,
+		"bundle": {
+			"patch": "./cordis.patch.yml"
+		},
+		"client": {
+			"inject": [],
+			"platform": "web",
+			"immediately": true
+		}
+	}
+}

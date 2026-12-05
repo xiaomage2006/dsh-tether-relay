@@ -1,0 +1,19 @@
+# 打包产物
+dist/
+*.tar.gz
+
+# 依赖（本包没有运行时依赖，但本地调试可能装过）
+node_modules/
+
+# 本地状态：这些永远不该进版本库
+# 真实位置是 <DSH_HOME>/dsh-tether-relay/，这里只是防手滑
+token.txt
+pairing.json
+config.json
+wire.log
+bin/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+*.swp
