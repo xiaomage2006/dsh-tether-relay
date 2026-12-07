@@ -3,6 +3,10 @@
 	"version": "0.1.0",
 	"description": "把电脑上的 DSH 会话接到手机：手机直连电脑读取真实会话，不做本地镜像。公网只传文本。双端同一个包：电脑端是被控端，手机端是主控端。",
 	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/xiaomage2006/dsh-tether-relay.git"
+	},
 	"main": "lib/index.js",
 	"exports": {
 		".": "./lib/index.js",
@@ -17,7 +21,8 @@
 		"LICENSE"
 	],
 	"engines": {
-		"node": ">=20"
+		"node": ">=20",
+		"dsh": ">=0.2.3"
 	},
 	"scripts": {
 		"test": "node tests/run.mjs",
